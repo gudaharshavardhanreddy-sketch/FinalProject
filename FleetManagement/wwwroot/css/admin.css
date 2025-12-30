@@ -1,0 +1,127 @@
+/* Custom styles for Manager page (Theming only) */
+
+/* Primary Manager Color: Deep Indigo (#4b0082) */
+:root {
+    --admin-primary: #4b0082;
+    --admin-secondary: #4b0082; /* Orange */
+}
+
+.manager-main {
+    min-height: calc(100vh - 80px); /* Adjust height for full screen */
+    background-color: #f0f0f5;
+}
+
+.manager-text {
+    color: var(--admin-primary) !important;
+}
+
+/* Tabs and Pills Styling */
+.custom-tab-nav .nav-link {
+    color: #555;
+    border-radius: 0;
+    border-bottom: 3px solid transparent;
+}
+
+.custom-tab-nav .nav-link.active,
+.custom-tab-nav .nav-link:hover {
+    color: var(--admin-primary);
+    border-color: var(--admin-primary);
+    background-color: transparent;
+}
+
+/* Button Styling (Primary Manager Button) */
+.manager-btn {
+    background-color: var(--admin-primary);
+    border-color: var(--admin-primary);
+    margin-top: 10px;
+}
+
+.manager-btn:hover {
+    background-color: #5f1d96;
+    border-color: #5f1d96;
+}
+
+/* Button Styling (Secondary/Driver Button) */
+.driver-btn {
+    background-color: var(--admin-secondary);
+    border-color: var(--admin-secondary);
+}
+.driver-btn:hover {
+    background-color: #ff9d29;
+    border-color: #ff9d29;
+}
+
+:root {
+    --admin-secondary: #1c2e4a; /* Dark Blue for card/header backgrounds */
+    --bg-color: #f0f4f8; /* Very light gray background */
+    --card-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Admin General Layout --- */
+.admin-main {
+    min-height: calc(100vh - 80px);
+    background-color: var(--bg-color);
+    padding: 30px 0;
+}
+
+.dashboard-header-admin {
+    background-color: #76d1a6;
+    color: white;
+    padding: 20px 0;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.admin-heading {
+    color: var(--admin-primary);
+    font-weight: 700;
+}
+
+/* --- Stats and Cards --- */
+.admin-stat-card {
+    background-color: white;
+    border: none;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+    border-left: 5px solid var(--admin-primary);
+    height: 100%;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.stat-icon {
+    color: var(--admin-primary);
+    opacity: 0.6;
+}
+
+.stat-value {
+    color: var(--admin-secondary);
+    font-weight: 800;
+}
+
+/* --- Action & Management Cards --- */
+.module-card-admin {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    padding: 25px;
+    height: 100%;
+}
+
+.action-btn-admin {
+    background-color: white;
+    border-color: rgb(134, 173, 232);
+    color: var(--admin-secondary) !important;
+    font-weight: 700;
+    transition: background-color 0.2s;
+}
+
+.action-btn-admin:hover {
+    background-color: #a4e4eb !important;
+    border-color: #0097a7 !important;
+    color: white !important;
+}

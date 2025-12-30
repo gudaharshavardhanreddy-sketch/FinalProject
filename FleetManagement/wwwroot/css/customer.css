@@ -1,0 +1,130 @@
+/*
+ * File: customer.css
+ * Location: css/customer.css
+ * Purpose: Custom Hero Section and Theming for Customer Page
+ */
+
+:root {
+    --customer-primary: #1e90ff; /* Dodger Blue */
+    --customer-secondary: #3cb371; /* Medium Sea Green (Registration) */
+    --customer-background: #f0f0f5; 
+}
+
+/* --- CRAZY COOL HERO SECTION STYLING --- */
+
+.customer-hero-section {
+    /* Use the Customer Primary color for the background */
+    background-color: var(--customer-primary) !important; 
+    
+    /* Optional: Add a subtle travel texture image (Ensure you have a suitable one in assets or use a gradient) */
+    background-image: url('assets/map-texture.png'); /* Placeholder, remove if you don't have this image */
+    background-size: cover;
+    background-position: center;
+    
+    /* Add a creative shape/skew effect to the bottom edge */
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    position: relative;
+    z-index: 1; 
+    padding-bottom: 100px !important; /* Extra padding for the clip-path effect */
+}
+
+.customer-hero-section .container {
+    position: relative;
+    z-index: 2; /* Keep content above overlay */
+}
+
+/* Abstract overlay for visual depth */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Subtle glow/gradient effect */
+    background: linear-gradient(90deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 100%);
+    z-index: 1;
+}
+
+/* Large Customer Icon Integration */
+.customer-icon-large {
+    width: 180px;
+    height: 180px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 0 auto;
+    border: 5px solid var(--customer-secondary);
+    transition: transform 0.5s;
+}
+
+.customer-icon-large:hover {
+    transform: rotate(10deg) scale(1.05);
+}
+
+.customer-icon-large img {
+    max-width: 100px; /* Adjust based on your icon size */
+}
+
+/* --- MAIN CONTENT & FORM STYLING --- */
+
+.customer-main {
+    background-color: var(--customer-background); 
+    min-height: 60vh;
+}
+
+.access-card {
+    /* Lift the card higher on the page to overlap the hero section */
+    margin-top: -100px; 
+    z-index: 10;
+}
+
+.customer-text {
+    color: var(--customer-primary) !important;
+}
+
+/* Tabs and Pills Styling */
+.custom-tab-nav .nav-link {
+    color: #555;
+    border-radius: 0;
+    border-bottom: 3px solid transparent;
+}
+
+.custom-tab-nav .nav-link.active,
+.custom-tab-nav .nav-link:hover {
+    color: var(--customer-primary);
+    border-color: var(--customer-primary);
+    background-color: transparent;
+}
+
+/* Input Focus Border */
+.form-control:focus {
+    border-color: var(--customer-primary) !important;
+    box-shadow: 0 0 0 0.25rem rgba(30, 144, 255, 0.25) !important;
+}
+
+/* Button Styling (Primary Customer Button - Login) */
+.customer-btn {
+    background-color: var(--customer-primary);
+    border-color: var(--customer-primary);
+    margin-top: 10px;
+}
+
+.customer-btn:hover {
+    background-color: #3b94f5;
+    border-color: #3b94f5;
+}
+
+/* Button Styling (Secondary Button - Register) */
+.secondary-btn {
+    background-color: var(--customer-secondary);
+    border-color: var(--customer-secondary);
+    margin-top: 10px;
+}
+.secondary-btn:hover {
+    background-color: #4cd588;
+    border-color: #4cd588;
+}
+

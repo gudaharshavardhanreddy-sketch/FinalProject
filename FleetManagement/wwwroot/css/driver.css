@@ -1,0 +1,135 @@
+/*
+================================================
+Driver Module Styles (css/driver.css) - CONSOLIDATED
+================================================
+Primary Driver Color: Orange (#ff8c00)
+*/
+
+:root {
+    /* Primary Driver Color: Orange */
+    --driver-primary: #ff8c00;
+    /* Secondary/Project Accent Color: Deep Indigo */
+    --driver-secondary: #4b0082;
+    /* Soft off-white background */
+    --bg-color: #f0f0f5; 
+    /* Subtle shadow for cards */
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+}
+
+/* --- 1. General Layout and Login Page Styling --- */
+
+.driver-main {
+    /* Adjust height for full screen, accounting for the header (assumed 80px) */
+    min-height: calc(100vh - 80px); 
+    background-color: var(--bg-color);
+    padding-top: 50px !important; /* Ensures space below header for login view */
+}
+
+.driver-text {
+    color: var(--driver-primary) !important;
+    font-weight: 700;
+    
+}
+
+/* Tabs and Pills Styling (Login/Signup on driver.html) */
+.custom-tab-nav .nav-link {
+    color: #555;
+    border-radius: 0;
+    border-bottom: 3px solid transparent;
+}
+
+.custom-tab-nav .nav-link.active,
+.custom-tab-nav .nav-link:hover {
+    color: var(--driver-primary);
+    border-color: var(--driver-primary);
+    background-color: transparent;
+}
+
+/* Button Styling (Primary Driver Button) */
+.driver-btn {
+    background-color: var(--driver-primary) !important;
+    border-color: var(--driver-primary) !important;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.driver-btn:hover {
+    background-color: #ff9d29 !important;
+    border-color: #ff9d29 !important;
+}
+
+/* Button Styling (Secondary/Manager Button - kept for consistency) */
+.manager-btn {
+    background-color: var(--driver-secondary) !important;
+    border-color: var(--driver-secondary) !important;
+}
+.manager-btn:hover {
+    background-color: #5f1d96 !important;
+    border-color: #5f1d96 !important;
+}
+
+
+/* --- 2. Driver Dashboard Styling (driver_dashboard.html) --- */
+
+/* Dashboard Header */
+.dashboard-header {
+    background-color: white;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--driver-primary); /* Primary accent line */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Operational Stat Cards */
+.stat-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s;
+    /* Uses left border for primary visual color coding */
+    border-left: 5px solid var(--driver-primary); 
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Trip List Cards (Manifest) */
+.trip-card {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: box-shadow 0.2s;
+}
+
+.trip-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Trip Status Tags */
+.trip-status-tag {
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/* Color definitions for the status tags (reusing bootstrap colors for semantic meaning) */
+.status-upcoming {
+    background-color: #fff3cd; /* Light yellow/warning */
+    color: #856404;
+}
+
+.status-in-progress {
+    background-color: #d1ecf1; /* Light cyan/info */
+    color: #0c5460;
+}
+
+/* Button Styling for Dashboard Actions (uses Orange primary color) */
+.view-trip-btn {
+    background-color: var(--driver-primary) !important;
+    border-color: var(--driver-primary) !important;
+    font-weight: 600;
+}

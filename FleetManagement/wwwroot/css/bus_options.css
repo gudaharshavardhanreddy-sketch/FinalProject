@@ -1,0 +1,117 @@
+:root {
+    --project-main: #4b0082; /* Deep Indigo (Header/Buttons) */
+    --bus-color: #81c784;    /* Soft Mint Green */
+    --van-color: #ffb74d;    /* Muted Gold/Terracotta for action */
+    --bg-color: #f7f9fc;     /* Off-White */
+    --star-color: #4CAF50;   /* Green for ratings */
+}
+
+.search-details {
+    font-size: 1.0rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.search-controls {
+    top: 80px; /* Aligns right beneath the 80px tall main header */
+    left: 0;
+    right: 0;
+    z-index: 1000; /* Must be less than header, but higher than content */
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    padding: 10px 0;
+    /* Calculate height: 10px top padding + content + 10px bottom padding + 1px border */
+    height: auto;
+}
+
+.results-main {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+}
+
+
+/* Filter and Sort buttons */
+.filter-btn, .sort-btn-group .btn {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* --- Bus Card Styling (List Item) --- */
+.bus-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.bus-card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Seat Availability Indicator */
+.seat-indicator {
+    font-weight: 700;
+    color: #d32f2f; /* Red for low seats */
+    font-size: 0.9rem;
+}
+.seat-indicator.high {
+    color: var(--star-color); /* Green for plenty of seats */
+}
+
+/* Status Tag (e.g., Primo, AC) */
+.bus-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-right: 8px;
+    margin-bottom: 10px;
+}
+
+.tag-primo {
+    background-color: var(--project-main);
+    color: white;
+}
+.tag-sleeper {
+    background-color: #03a9f4; 
+    color: white;
+}
+.tag-ac {
+    background-color: #ff8c00; 
+    color: white;
+}
+
+/* Time and Price */
+.time-display {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+}
+.price-display {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--project-main);
+}
+
+/* Action Button */
+.view-seats-btn {
+    background-color: var(--van-color) !important; 
+    border: none;
+    font-weight: 700;
+    transition: background-color 0.2s;
+}
+.view-seats-btn:hover {
+    background-color: #ffa000 !important;
+}
+
+/* ... existing code ... */
+
+/* --- Search Header Bar (Fixed Position) --- */
+
+/* ... existing code ... */

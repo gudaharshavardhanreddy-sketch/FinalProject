@@ -1,0 +1,382 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard | Fleet Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    
+    <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/manager.css" asp-append-version="true">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .stat-card-manager { cursor: pointer; transition: transform 0.2s; }
+        .stat-card-manager:hover { transform: translateY(-5px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .detail-view { display: none; animation: fadeIn 0.5s; }
+        @@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <main class="manager-main pt-0">
+        <div class="dashboard-header-manager bg-white border-bottom shadow-sm py-3 mb-4">
+            <div class="container d-flex justify-content-between align-items-center">
+                <div class="manager-info">
+                    <h1 class="h3 mb-1 manager-heading" style="color: #4b0082;">
+                        <i class="fas fa-user-tie me-2"></i> Fleet Manager Console
+                    </h1>
+                    <p class="text-muted mb-0">Overview of Vehicle, Driver, and Operational Status</p>
+                    <p class="text-muted small mb-0">Manager ID: <span class="fw-bold">MGR-7721</span> | Branch: <span class="fw-bold">Main HQ</span></p>
+                </div>
+                <div class="header-actions">
+                    <a asp-controller="Home" asp-action="Login" class="btn btn-outline-danger btn-sm px-4 fw-bold rounded-pill shadow-sm">
+                        <i class="fas fa-sign-out-alt me-1"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-md-3" onclick="showDetail('fleet')">
+                    <div class="card stat-card-manager p-3" style="border-left: 4px solid #28a745;">
+                        <h5 class="card-title mb-0">Total Fleet Ready</h5>
+                        <p class="h2 fw-bold text-success">35 / 40</p>
+                        <p class="text-muted small mb-0">5 in maintenance</p>
+                    </div>
+                </div>
+                <div class="col-md-3" onclick="showDetail('drivers')">
+                    <div class="card stat-card-manager p-3" style="border-left: 4px solid #ffc107;">
+                        <h5 class="card-title mb-0">Drivers Available</h5>
+                        <p class="h2 fw-bold text-warning">18 / 20</p>
+                        <p class="text-muted small mb-0">2 INACTIVE</p>
+                    </div>
+                </div>
+                <div class="col-md-3" onclick="showDetail('maint')">
+                    <div class="card stat-card-manager p-3" style="border-left: 4px solid #dc3545;">
+                        <h5 class="card-title mb-0">Maintenance Due</h5>
+                        <p class="h2 fw-bold text-danger">3</p>
+                        <p class="text-muted small mb-0">Items due this week</p>
+                    </div>
+                </div>
+                <div class="col-md-3" onclick="showDetail('fuel')">
+                    <div class="card stat-card-manager p-3" style="border-left: 4px solid #4b0082;">
+                        <h5 class="card-title mb-0">Avg. Fuel Efficiency</h5>
+                        <p class="h2 fw-bold" style="color: #4b0082;">8.5 km/L</p>
+                        <p class="text-muted small mb-0">Cost per Trip</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dynamic-detail-section" class="mb-5">
+                <div id="view-fleet" class="detail-view card p-4 shadow-sm">
+                    <h4 class="text-success"><i class="fas fa-car me-2"></i> Full Fleet Status</h4>
+                    <table class="table">
+                        <thead><tr><th>Vehicle</th><th>Plate</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr><td>Innova Hycross</td><td>MH-12-GH-3456</td><td><span class="badge bg-success">Ready</span></td></tr>
+                            <tr><td>Luxury Bus</td><td>KA-01-AB-1234</td><td><span class="badge bg-danger">Maintenance</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="view-maint" class="detail-view card p-4 shadow-sm">
+                    <h4 class="text-danger"><i class="fas fa-tools me-2"></i> Pending Maintenance</h4>
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            KA-01-AB-1234 - Oil Change Due
+                            <span class="badge bg-warning text-dark">Urgent</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="view-fuel" class="detail-view card p-4 shadow-sm">
+                    <h4 style="color:#4b0082;"><i class="fas fa-gas-pump me-2"></i> Recent Fuel Logs</h4>
+                    <p>Average Cost per KM: ₹12.40</p>
+                    <table class="table table-sm">
+                        <thead><tr><th>Date</th><th>Vehicle</th><th>Kms</th><th>Liters</th><th>Cost</th></tr></thead>
+                        <tbody>
+                            <tr><td>2025-12-25</td><td>MH-12-GH-3456</td><td>100kms<td>45L</td></td><td>₹4,500</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-primary text-white py-3">
+                            <h5 class="mb-0"><i class="fas fa-bell me-2"></i> New Customer Trip Requests</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Route</th>
+                                            <th>Dates</th>
+                                            <th>Vehicle Type</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="manager-pending-table">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-lg-7">
+                    <div class="module-card bg-white h-100 p-4 shadow-sm rounded">
+                        <h2 class="h5 mb-3 manager-heading">
+                            <i class="fas fa-users-cog me-2"></i> Driver & Vehicle Assignment
+                        </h2>
+                        <table class="table table-striped table-hover small" id="driver-status-table">
+                            <thead>
+                                <tr>
+                                    <th>Driver ID</th>
+                                    <th>Status</th>
+                                    <th>Assigned Vehicle</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>DRV001 (John Doe)</td>
+                                    <td><span class="badge bg-success">ACTIVE</span></td>
+                                    <td>KA-01-AB-1234 (Bus)</td>
+                                </tr>
+                                <tr>
+                                    <td>DRV003 (M. Khan)</td>
+                                    <td><span class="badge bg-success">ACTIVE</span></td>
+                                    <td>MH-12-GH-3456 (Car)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="module-card bg-white h-100 p-4 shadow-sm rounded">
+                        <h2 class="h5 mb-3 manager-heading">
+                            <i class="fas fa-tools me-2"></i> Quick Operations
+                        </h2>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary py-2" data-bs-toggle="modal" data-bs-target="#addDriverModal">
+                                <i class="fas fa-user-plus me-1"></i> Add New Driver
+                            </button>
+                            <button class="btn btn-outline-primary py-2" data-bs-toggle="modal" data-bs-target="#addVehicleModal">
+                                <i class="fas fa-plus-circle me-1"></i> Add New Vehicle
+                            </button>
+                            <button class="btn btn-outline-warning py-2" data-bs-toggle="modal" data-bs-target="#scheduleMaintenanceModal">
+                                <i class="fas fa-calendar-alt me-1"></i> Schedule Maintenance
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="assignModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Complete Assignment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="assignForm">
+                        <div class="mb-3">
+                            <label class="form-label">Assign Driver</label>
+                            <select class="form-select" id="selectDriver">
+                                <option value="John Doe (DRV001)">John Doe (DRV001)</option>
+                                <option value="M. Khan (DRV003)">M. Khan (DRV003)</option>
+                                <option value="L. Sharma (DRV004)">L. Sharma (DRV004)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Assign Vehicle</label>
+                            <select class="form-select" id="selectVehicle">
+                                <option value="KA-01-AB-1234 (Bus)">KA-01-AB-1234 (Bus)</option>
+                                <option value="MH-12-GH-3456 (Car)">MH-12-GH-3456 (Car)</option>
+                                <option value="TN-05-CD-5678 (Van)">TN-05-CD-5678 (Van)</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="confirmAssignment()">Confirm Assignment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addDriverModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i> Register New Driver</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="driverForm" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Full Name</label>
+                            <input type="text" id="driverName" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Username</label>
+                            <input type="text" id="driverUsername" class="form-control" placeholder="DRV_USER" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Password</label>
+                            <input type="password" id="driverPassword" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">License Number</label>
+                            <input type="text" id="licenseNo" class="form-control" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="addDriverToUI()">Save Driver Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addVehicleModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-car me-2"></i> Register New Vehicle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="vehicleForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Plate Number</label>
+                            <input type="text" id="vPlate" class="form-control" placeholder="MH-12-GH-3456">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Vehicle Category</label>
+                            <select id="vCategory" class="form-select">
+                                <option>4 Seater Volkswagen</option>
+                                <option>Premium 7 Seater Innova</option>
+                                <option>Luxury Bus</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" onclick="addVehicleToUI()">Register Vehicle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="scheduleMaintenanceModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title">Schedule Maintenance</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="maintForm">
+                        <div class="mb-3">
+                            <label class="form-label">Vehicle Plate</label>
+                            <input type="text" id="maintPlate" class="form-control" placeholder="MH-12-GH-3456">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Service Date</label>
+                            <input type="date" id="maintDate" class="form-control">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-warning" onclick="scheduleMaintToUI()">Schedule</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentTripId = null;
+
+        function showDetail(viewType) {
+            document.querySelectorAll('.detail-view').forEach(view => { view.style.display = 'none'; });
+            const targetView = document.getElementById('view-' + viewType);
+
+            if (viewType === 'drivers') {
+                document.getElementById('driver-status-table').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            if (targetView) {
+                targetView.style.display = 'block';
+                targetView.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function loadManagerData() {
+            const trips = JSON.parse(localStorage.getItem('userTrips') || '[]');
+            const tableBody = document.getElementById('manager-pending-table');
+            if(!tableBody) return;
+            tableBody.innerHTML = '';
+
+            trips.forEach(trip => {
+                const isAssigned = !!trip.driverName;
+                const row = `
+                    <tr>
+                        <td><small class="fw-bold">${trip.id}</small></td>
+                        <td>${trip.source} ➔ ${trip.destination}</td>
+                        <td><small>${trip.startDate}</small></td>
+                        <td><span class="badge bg-light text-dark border">${trip.vehicleType}</span></td>
+                        <td><span class="badge ${isAssigned ? 'bg-success' : 'bg-warning text-dark'}">${isAssigned ? 'Assigned' : 'Pending'}</span></td>
+                        <td>
+                            <button class="btn btn-sm ${isAssigned ? 'btn-secondary disabled' : 'btn-primary'}"
+                                onclick="openAssignModal('${trip.id}')">
+                                ${isAssigned ? 'Finalized' : 'Assign Fleet'}
+                            </button>
+                        </td>
+                    </tr>`;
+                tableBody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+
+        function openAssignModal(tripId) {
+            currentTripId = tripId;
+            new bootstrap.Modal(document.getElementById('assignModal')).show();
+        }
+
+        function confirmAssignment() {
+            const driver = document.getElementById('selectDriver').value;
+            const vehicle = document.getElementById('selectVehicle').value;
+
+            let trips = JSON.parse(localStorage.getItem('userTrips') || '[]');
+            trips = trips.map(t => (t.id === currentTripId) ? { ...t, driverName: driver, vehiclePlate: vehicle } : t);
+
+            localStorage.setItem('userTrips', JSON.stringify(trips));
+            location.reload();
+        }
+
+        document.addEventListener('DOMContentLoaded', loadManagerData);
+    </script>
+</body>
+</html>

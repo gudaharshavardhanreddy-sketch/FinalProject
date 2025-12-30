@@ -1,0 +1,90 @@
+:root {
+    /* Color Variables from your original code */
+    --project-main: #4b0082; /* Deep Indigo (Header/Buttons) */
+    --car-color: #64b5f6;    /* Soft Sky Blue */
+    --van-color: #ffb74d;    /* Muted Gold/Terracotta */
+    --bus-color: #81c784;    /* Soft Mint Green */
+    --bg-color: #f7f9fc;     /* Off-White, very light blue tint */
+}
+
+/* --- Main Layout (Clean and Pleasing) --- */
+.selection-main-pleasing {
+    min-height: calc(100vh - 80px);
+    background-color: var(--bg-color); 
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Removed the radial shadow effect from ::before as requested previously */
+.selection-main-pleasing::before {
+    content: none; 
+}
+
+/* --- Vehicle Selection Heading --- */
+.page-heading-pleasing {
+    color: #333; 
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* --- Vehicle Card Styles --- */
+.role-card {
+    transition: all 0.3s ease;
+    border: none; 
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); /* Soft shadow */
+    background-color: white;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important; 
+}
+
+/* --- Image Container and Image Size --- */
+.role-icon-box {
+    height: 200px; /* Increased Height for bigger image */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top-left-radius: 12px; 
+    border-top-right-radius: 12px;
+    overflow: hidden;
+}
+
+.role-icon-box img {
+    max-width: 70%; 
+    max-height: 80%;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
+
+.role-card:hover .role-icon-box img {
+     transform: scale(1.05); /* Dynamic zoom on hover */
+}
+
+/* --- Vehicle Card Theme Colors --- */
+.car-bg {
+    background-color: var(--car-color); /* Soft Sky Blue */
+}
+.van-bg {
+    background-color: var(--van-color); /* Muted Gold/Terracotta */
+}
+.bus-bg {
+    background-color: var(--bus-color); /* Soft Mint Green */
+}
+
+/* View Button Styling Override */
+.role-view-btn {
+    transition: background-color 0.3s;
+    background-color: var(--project-main) !important; /* Use Deep Indigo for action */
+    border: none;
+    font-weight: 700;
+}
+
+.role-view-btn:hover {
+    background-color: #6a0dad !important; 
+    color: white !important;
+}

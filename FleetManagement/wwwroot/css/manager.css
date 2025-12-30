@@ -1,0 +1,125 @@
+/* Custom styles for Manager page (Theming only) */
+
+/* Primary Manager Color: Deep Indigo (#4b0082) */
+:root {
+    --manager-primary: #4b0082;
+    --manager-secondary: #ff8c00; /* Orange */
+}
+
+.manager-main {
+    min-height: calc(100vh - 80px); /* Adjust height for full screen */
+    background-color: #f0f0f5;
+}
+
+.manager-text {
+    color: var(--manager-primary) !important;
+}
+
+/* Tabs and Pills Styling */
+.custom-tab-nav .nav-link {
+    color: #555;
+    border-radius: 0;
+    border-bottom: 3px solid transparent;
+}
+
+.custom-tab-nav .nav-link.active,
+.custom-tab-nav .nav-link:hover {
+    color: var(--manager-primary);
+    border-color: var(--manager-primary);
+    background-color: transparent;
+}
+
+/* Button Styling (Primary Manager Button) */
+.manager-btn {
+    background-color: var(--manager-primary);
+    border-color: var(--manager-primary);
+    margin-top: 10px;
+}
+
+.manager-btn:hover {
+    background-color: #5f1d96;
+    border-color: #5f1d96;
+}
+
+/* Button Styling (Secondary/Driver Button) */
+.driver-btn {
+    background-color: var(--manager-secondary);
+    border-color: var(--manager-secondary);
+}
+.driver-btn:hover {
+    background-color: #ff9d29;
+    border-color: #ff9d29;
+}
+
+:root {
+    --manager-secondary: #4b0082; /* Deep Indigo */
+    --bg-color: #f4f6f9; /* Light gray background */
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Manager Dashboard Layout --- */
+.manager-main {
+    min-height: calc(100vh - 80px);
+    background-color: var(--bg-color);
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.dashboard-header-manager {
+    background-color: white;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--manager-primary);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.manager-heading {
+    color: var(--manager-primary);
+    font-weight: 700;
+}
+
+/* --- Card Styles (Operational Overviews) --- */
+.stat-card-manager {
+    border: none;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s;
+    border-left: 5px solid var(--manager-primary);
+    height: 100%;
+}
+
+.stat-card-manager:hover {
+    transform: translateY(-3px);
+}
+
+.action-btn-manager {
+    background-color: white;
+    border-color: var(--manager-primary) !important;
+    font-weight: 600;
+}
+
+.action-btn-manager:hover {
+    background-color: #d0dada !important;
+    border-color: #006666 !important;
+}
+
+/* Specific Styles for Component Tables/Lists */
+.module-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    padding: 20px;
+}
+
+.status-badge-available {
+    background-color: #d4edda;
+    color: #155724;
+}
+.status-badge-in-use {
+    background-color: #fff3cd;
+    color: #856404;
+}
+.status-badge-maintenance {
+    background-color: #f8d7da;
+    color: #721c24;
+}

@@ -1,0 +1,68 @@
+/*
+ * File: utility.css
+ * Location: css/utility.css
+ * Purpose: Styling for About Us and Contact Us pages (Theme: Deep Indigo/Yellow)
+ */
+
+/* General Utility Page Layout */
+.utility-main {
+    padding-top: 50px;
+    padding-bottom: 50px;
+    background-color: #f8f9fa; /* Light gray background */
+}
+
+/* Page Headers */
+.utility-header {
+    background-color: #4b0082; /* Deep Indigo - theme color */
+    color: white;
+    padding: 60px 0;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.utility-header h1 {
+    font-weight: 700;
+}
+
+/* About Us - Feature/Mission Styling */
+.feature-icon {
+    font-size: 3rem;
+    color: #ffc107; /* Yellow accent color */
+    margin-bottom: 15px;
+}
+
+/* Contact Us - Form Styling */
+.contact-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.contact-info-box {
+    background-color: #4b0082; /* Deep Indigo background for info section */
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.contact-info-box h3 {
+    color: #ffc107;
+    margin-bottom: 20px;
+}
+
+.contact-info-box .icon-text i {
+    font-size: 1.5rem;
+    color: #ffc107;
+    width: 30px;
+}
+
+.contact-btn {
+    background-color: #ff8c00; /* Orange accent for buttons */
+    border-color: #ff8c00;
+    transition: background-color 0.3s;
+}
+
+.contact-btn:hover {
+    background-color: #ff9d29;
+    border-color: #ff9d29;
+}
