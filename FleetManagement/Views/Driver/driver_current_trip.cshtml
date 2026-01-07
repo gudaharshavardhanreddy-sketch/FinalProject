@@ -111,7 +111,7 @@
                     localStorage.setItem('userTrips', JSON.stringify(updatedTrips));
 
                     alert(`Trip ${tripId} marked as Completed!`);
-                    
+
                     // FIXED: Corrected redirect to Home/DriverDashboard
                     window.location.href = '@Url.Action("DriverDashboard", "Home")';
                 }
