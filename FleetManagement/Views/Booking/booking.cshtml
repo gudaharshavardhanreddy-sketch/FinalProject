@@ -75,7 +75,7 @@
 </head>
 <body>
 
-<div class="dashboard-header-customer bg-white border-bottom shadow-sm py-3 mb-0">
+    <div class="dashboard-header-customer bg-white border-bottom shadow-sm py-3 mb-0">
         <div class="container d-flex justify-content-between align-items-center">
             <div>
                 <h1 class="h3 mb-1">
@@ -96,18 +96,18 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-7 col-md-9">
-                    
+
                     <div class="card booking-card mt-2">
                         <div class="card-header-booking">
                             <i class="fas fa-map-marked-alt fa-2x mb-2"></i>
                             <h2>Plan Your Trip Now!</h2>
                         </div>
-                        
+
                         <div class="card-body p-4 p-md-4">
                             <p class="lead text-center mb-4 text-muted">Enter your destination and travel details below.</p>
-                            
+
                             <form asp-controller="Home" asp-action="VehicleSelection" method="GET" id="bookingForm">
-                                
+
                                 <div class="mb-4">
                                     <label for="trip-source" class="form-label fw-bold">From (Source City/Location)</label>
                                     <div class="input-group">
@@ -115,7 +115,7 @@
                                         <input type="text" class="form-control form-control-lg" id="trip-source" list="indian-cities" name="source" placeholder="E.g., Mumbai, Airport Terminal 2" required>
                                     </div>
                                 </div>
-                                
+
                                 <div class="mb-4">
                                     <label for="trip-destination" class="form-label fw-bold">To (Destination City/Location)</label>
                                     <div class="input-group">
@@ -160,7 +160,7 @@
                                         <label for="trip-start" class="form-label fw-bold">Travel Start Date</label>
                                         <div class="input-group">
                                             <span class="input-group-text input-group-text-custom">
-                                            <i class="fas fa-calendar-alt"></i>
+                                                <i class="fas fa-calendar-alt"></i>
                                             </span>
                                             <input type="date" class="form-control form-control-lg" name="start_date" id="trip-start" required>
                                         </div>
@@ -170,70 +170,70 @@
                                         <label for="trip-end" class="form-label fw-bold">Travel End Date</label>
                                         <div class="input-group">
                                             <span class="input-group-text input-group-text-custom">
-                                            <i class="fas fa-calendar-alt"></i>
+                                                <i class="fas fa-calendar-alt"></i>
                                             </span>
                                             <input type="date" class="form-control form-control-lg" name="end_date" id="trip-end" required>
                                         </div>
                                     </div>
                                 </div>
 
-                                
+
                                 <button type="submit" class="btn booking-btn text-white w-100">
                                     <i class="fas fa-search me-2"></i> Find Available Vehicles
                                 </button>
-                                
+
                             </form>
-                            
+
                         </div>
                         <div class="text-center mb-4">
-                        <a href="past_trips.html" class="btn btn-outline-info">
-                        <i class="fas fa-route me-2"></i> View Past & Upcoming Travels
-                        </a>
+                            <a href="past_trips.html" class="btn btn-outline-info">
+                                <i class="fas fa-route me-2"></i> View Past & Upcoming Travels
+                            </a>
+                        </div>
                     </div>
-                    </div>
-                    </div>
+                </div>
             </div>
         </div>
     </main>
 
     <script>
-    document.addEventListener('DOMContentLoaded', function() {
-    const form = document.getElementById('bookingForm');
-    const startDateInput = document.getElementById('trip-start');
-    const endDateInput = document.getElementById('trip-end');
+        document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('bookingForm');
+        const startDateInput = document.getElementById('trip-start');
+        const endDateInput = document.getElementById('trip-end');
 
-    // --- 1. DISABLE PAST DATES ON LOAD ---
-    // Get today's date in YYYY-MM-DD format
-    const today = new Date().toISOString().split('T')[0];
-    
-    // Set the minimum selectable date to today for both inputs
-    startDateInput.setAttribute('min', today);
-    endDateInput.setAttribute('min', today);
+        // --- 1. DISABLE PAST DATES ON LOAD ---
+        // Get today's date in YYYY-MM-DD format
+        const today = new Date().toISOString().split('T')[0];
 
-    // --- 2. DYNAMICALLY UPDATE END DATE MINIMUM ---
-    // When the user chooses a start date, the end date cannot be before it
-    startDateInput.addEventListener('change', function() {
-        if (startDateInput.value) {
-            endDateInput.setAttribute('min', startDateInput.value);
-            
-            // If current end date is now before the new start date, clear it
-            if (endDateInput.value && endDateInput.value < startDateInput.value) {
-                endDateInput.value = "";
+        // Set the minimum selectable date to today for both inputs
+        startDateInput.setAttribute('min', today);
+        endDateInput.setAttribute('min', today);
+
+        // --- 2. DYNAMICALLY UPDATE END DATE MINIMUM ---
+        // When the user chooses a start date, the end date cannot be before it
+        startDateInput.addEventListener('change', function() {
+            if (startDateInput.value) {
+                endDateInput.setAttribute('min', startDateInput.value);
+
+                // If current end date is now before the new start date, clear it
+                if (endDateInput.value && endDateInput.value < startDateInput.value) {
+                    endDateInput.value = "";
+                }
             }
-        }
-    });
+        });
 
-    // --- 3. FORM VALIDATION ---
-    document.getElementById('bookingForm').addEventListener('submit', function(e) {
-        const source = document.getElementById('trip-source').value;
-        const dest = document.getElementById('trip-destination').value;
+        // --- 3. FORM VALIDATION ---
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            const source = document.getElementById('trip-source').value;
+            const dest = document.getElementById('trip-destination').value;
 
-        if (source === dest) {
-            e.preventDefault();
-            alert("Source and Destination cannot be the same city.");
-        }
-    });
-    });
+            if (source === dest) {
+                e.preventDefault();
+                alert("Source and Destination cannot be the same city.");
+            }
+        });
+        });
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
